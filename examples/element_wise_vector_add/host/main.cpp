@@ -118,19 +118,19 @@ int main(int /*argc*/, char** /*argv*/) {
         TensorAccessorArgs(*src1_dram_buffer).append_to(reader_compile_time_args);
         auto reader = CreateKernel(
             program,
-            "kernels/dataflow/read_tiles.cpp",
+            "examples/element_wise_vector_add/kernels/dataflow/read_tiles.cpp",
             core,
             DataMovementConfig{.processor = DataMovementProcessor::RISCV_0, .noc = NOC::RISCV_0_default, .compile_args = reader_compile_time_args});
         std::vector<uint32_t> writer_compile_time_args;
         TensorAccessorArgs(*dst_dram_buffer).append_to(writer_compile_time_args);
         auto writer = CreateKernel(
             program,
-            "kernels/dataflow/write_tile.cpp",
+            "examples/element_wise_vector_add/kernels/dataflow/write_tile.cpp",
             core,
             DataMovementConfig{.processor = DataMovementProcessor::RISCV_1, .noc = NOC::RISCV_1_default, .compile_args = writer_compile_time_args});
         auto compute = CreateKernel(
             program,
-            "kernels/compute/eltwise_add.cpp",
+            "examples/element_wise_vector_add/kernels/compute/eltwise_add.cpp",
             core,
             ComputeConfig{.math_fidelity = MathFidelity::HiFi4});   // There's different math fidelity modes (for the tensor engine)
                                                                 // that trade off performance for accuracy. HiFi4 is the most accurate

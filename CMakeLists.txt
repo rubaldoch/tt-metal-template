@@ -87,7 +87,7 @@ set(TT_COMMON_LINK_LIBRARIES
 
 # ----------------------------------------------------------------------------
 # Helper: add a TT-Metal host executable
-# Usage: add_tt_executable(target_name src/file.cpp [src/more.cpp])
+# Usage: add_tt_executable(target_name examples/.../host/main.cpp [more_sources...])
 # ----------------------------------------------------------------------------
 
 
@@ -111,4 +111,7 @@ function(add_tt_executable TARGET_NAME)
     target_link_libraries(${TARGET_NAME} PRIVATE ${TT_COMMON_LINK_LIBRARIES})
 endfunction()
 
-add_tt_executable(element_wise_vector_add src/main.cpp)
+add_tt_executable(
+    element_wise_vector_add
+    examples/element_wise_vector_add/host/main.cpp
+)
